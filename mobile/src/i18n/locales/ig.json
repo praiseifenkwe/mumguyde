@@ -1,0 +1,188 @@
+{
+  "common": {
+    "appName": "MumGuide",
+    "continue": "Gaa n'ihu",
+    "back": "Laghachi",
+    "save": "Chekwaa",
+    "cancel": "Kagbuo",
+    "done": "Emechara",
+    "loading": "Na-atọ ọnụ...",
+    "error": "Ihe ọjọọ mere. Biko nwaa ọzọ.",
+    "retry": "Nwaa ọzọ",
+    "close": "Mechie",
+    "seeAll": "Lee ha nile",
+    "weeks": "izu",
+    "days": "ụbọchị",
+    "months": "ọnwa",
+    "week": "izu",
+    "day": "ụbọchị",
+    "month": "ọnwa",
+    "free": "N'efu",
+    "urgent": "NGWA NGWA",
+    "disclaimer": "MumGuide na-enye ozi ahụ ike naanị. Biko gaa dọkịta, nọọsụ, ma ọ bụ ndị ọrụ ahụ ike n'oge nile."
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Nnọọ na MumGuide",
+      "subtitle": "Onye enyemaka gị na-atọ ntụkwasị obi maka ime ọ bụ afọ mbụ nwa gị",
+      "getStarted": "Bido"
+    },
+    "language": {
+      "title": "Họrọ Asụsụ Gị",
+      "subtitle": "Họrọ asụsụ ị masịrị iji"
+    },
+    "status": {
+      "title": "Gwa Anyị Gbasara Gị",
+      "subtitle": "Ka anyị wee gosị gị ozi kwesịrị ekwesị",
+      "pregnant": "Anọ m ime",
+      "delivered": "Amụtara m nwa"
+    },
+    "dates": {
+      "titlePregnant": "Kedu mgbe a na-atọ ụmụ?",
+      "titleDelivered": "Kedu mgbe amụtara nwa gị?",
+      "dueDateLabel": "Ụbọchị a na-atọ",
+      "dobLabel": "Ụbọchị ọmụmụ nwa",
+      "lastPeriodLabel": "Mbụ ụbọchị nke oge ọbara ikpeazụ",
+      "orUseLMP": "Ma ọ bụ jiri oge ọbara ikpeazụ",
+      "orUseDueDate": "Ma ọ bụ tinye ụbọchị a na-atọ ozugbo"
+    },
+    "complete": {
+      "title": "Ọ dị ìhè!",
+      "subtitle": "Mepụta akaụntụ gị iji chekwaa ọganihu gị"
+    }
+  },
+  "auth": {
+    "emailTitle": "Tinye Email Gị",
+    "emailSubtitle": "Anyị ga-ezigara gị koodu otu oge",
+    "emailPlaceholder": "email@gị.com",
+    "sendCode": "Zipu Koodu",
+    "verifyTitle": "Tinye Koodu ahụ",
+    "verifySubtitle": "Anyị ezigara {{email}} koodu nọmba isii",
+    "codePlaceholder": "000000",
+    "verify": "Nyochaa",
+    "resend": "Zipu Koodu Ọzọ",
+    "noEmail": "Ị naghị ahụ email? Lelee igbe spam gị."
+  },
+  "tabs": {
+    "home": "Ụlọ",
+    "journey": "Njem M",
+    "ask": "Jụọ",
+    "vaccines": "Ọgwụ mgbochi",
+    "findCare": "Chọta Nduzi Ahụike"
+  },
+  "home": {
+    "pregnancyMode": {
+      "weekTitle": "Ị nọ n'ime izu {{week}}",
+      "babyDevelopment": "Nwa Gị Izu Nke Ahụ",
+      "motherActions": "Ihe Ị Kwesịrị Ime Izu Nke Ahụ",
+      "nextVisit": "Nlọghachi Na Ụlọọgwụ Ọzọ",
+      "contactNumber": "Nlọghachi {{number}}"
+    },
+    "vaccineMode": {
+      "babyAge": "Nwa gị nọ {{age}}",
+      "nextVaccine": "Ọgwụ mgbochi ọzọ",
+      "vaccineHistory": "Akụkọ ọgwụ mgbochi",
+      "dueIn": "Na-abịa n'ime ụbọchị {{days}}",
+      "dueToday": "Oge ya abịala taa!",
+      "overdue": "Kariri ụbọchị {{days}}"
+    },
+    "quickAccess": {
+      "askQuestion": "Jụọ Ajụjụ",
+      "dangerSigns": "Ihe nrịbama Egwu",
+      "findCare": "Chọta Ụlọọgwụ",
+      "vaccines": "Usoro Ọgwụ mgbochi"
+    }
+  },
+  "dangerSigns": {
+    "title": "Ihe nrịbama Egwu",
+    "subtitle": "Ọ bụrụ na ị hụ ndị a ọ bụla, gaa ụlọọgwụ NGWA NGWA — n'abalị ma ọ bụ ehihie",
+    "categories": {
+      "pregnancy": "N'oge Ime",
+      "labour": "N'oge Ụmụ",
+      "postpartum": "Mgbe Ụmụ",
+      "newborn": "Ihe nrịbama Nwa Ọhụrụ"
+    },
+    "callForHelp": "Kpọọ Maka Enyemaka Ugbu a",
+    "goToHospital": "Gaa Ụlọọgwụ NGWA NGWA"
+  },
+  "journey": {
+    "title": "Njem M",
+    "sections": {
+      "antenatal": "Nlekọta Tupu Ụmụ",
+      "labour": "Ụmụ na Ọmụmụ",
+      "postpartum": "Mgbake (Izu 1–6)",
+      "vaccinations": "Ọgwụ mgbochi Nwa"
+    },
+    "contactCompleted": "Emechara",
+    "contactUpcoming": "Na-abịa",
+    "contactCurrent": "Nlọghachi ọzọ"
+  },
+  "vaccines": {
+    "title": "Usoro Ọgwụ mgbochi",
+    "subtitle": "Mmemme Ọgwụ mgbochi Mba Naịjịrịa",
+    "allFree": "Ọgwụ mgbochi nile bụ EFU na ụlọọgwụ gọọmenti",
+    "markGiven": "Dee na enyere",
+    "given": "Enyela",
+    "upcoming": "Na-abịa",
+    "due": "Oge Ya Eruola",
+    "catchUp": {
+      "title": "Ọgwụ mgbochi fọdụrụ?",
+      "body": "Etinyela mbido ọzọ. Gaa ụlọọgwụ gị ozugbo. Ndị ọrụ ahụike ga-emepụta usoro ọzọ maka gị."
+    },
+    "sideEffects": {
+      "title": "Mgbe Ọgwụ mgbochi",
+      "mild": "Mmetụta dị obere (nkịtị): ọwụwa n'ebe a chịkọtara abẹrẹ, ọkụ obere, iwe",
+      "manage": "Nyere nwa mmiri na ara ọzọ. Paracetamol ma ndị ọrụ ahụike gị sịrị.",
+      "urgent": "Gaa ụlọọgwụ ma: ọkụ dị elu, ọ tụgharị n'ọkụ, akwa na-aga n'ihu, daa, ma ọ bụ ihe nrịbama nke mmetụta ọjọọ"
+    }
+  },
+  "ask": {
+    "title": "Jụọ MamaBot",
+    "disclaimer": "MamaBot na-enye ozi ahụ ike nkịtị naanị. Biko gaa dọkịta maka nduzi ahụike.",
+    "placeholder": "Dee ajụjụ gị ebe a...",
+    "send": "Zipu",
+    "warmingUp": "Onye enyemaka AI anyị na-eto oge. Biko jụọ ajụjụ gị ọzọ n'ime sekọnd 30.",
+    "offlineMessage": "MamaBot chọrọ njikọ intanet.",
+    "errorMessage": "MamaBot enweghị ike zara ugbu a. Biko nwaa ọzọ.",
+    "topicToggle": {
+      "pregnancy": "Ime",
+      "vaccine": "Ọgwụ mgbochi"
+    },
+    "welcome": "Ndewo! Abụ m MamaBot. Enwere m ike iza ajụjụ gbasara ime gị, ahụike nwa gị, na ọgwụ mgbochi. Gịnị chọrọ ị ịmọ?"
+  },
+  "findCare": {
+    "title": "Chọta Ụlọọgwụ",
+    "subtitle": "Ụlọọgwụ ndị dị nso gị",
+    "locationPermission": "MumGuide chọrọ ọnọdụ gị iji chọta ụlọọgwụ ndị dị nso",
+    "enableLocation": "Kee Ọnọdụ",
+    "searching": "Na-achọta ụlọọgwụ ndị dị nso gị...",
+    "noResults": "Ahụghị ụlọọgwụ ọ bụla nso. Jụọ ndị ọrụ ahụike gị.",
+    "directions": "Nweta Nduzi"
+  },
+  "postpartum": {
+    "recovery": {
+      "title": "Mgbake Gị",
+      "subtitle": "Ihe ị ga-atụ anya n'izu mgbe ọmụmụ"
+    },
+    "breastfeeding": {
+      "title": "Nduzi Ọnụ ọnụ Ara",
+      "exclusive": "Ara naanị maka ọnwa isii mbụ — ara naanị, mmiri ọ dịghị",
+      "latch": "Ịdọ ara ọma: ọnụ nwa ga-ekpuchi ọnụ ọnụ ara na ebe ojii (areola)",
+      "frequency": "Nyere nwa ara mgbe ọchọrọ — ọ dịkarịa ala ugboro 8–12 n'ime awa 24",
+      "duration": "Hapụ nwa rie n'akụkụ otu ruo mgbe o chere ya tupu ị gbanwee"
+    },
+    "epds": {
+      "title": "Kedu Ka I Si Dị?",
+      "subtitle": "Nnwale dị mkpụmkpụ nke a na-enyere gị ike ịghọta ahụike uche gị",
+      "disclaimer": "Nke a bụ ngwa nyocha, ọ bụghị nchoputa. Ọ bụrụ na ị na-ese ihe ike, biko soro ndị ọrụ ahụike — ị nọghị naanị.",
+      "scoreHigh": "Nnomba gị na-egosi na ị nwere ike ịnwe nsogbu ụfọdụ nke uche. Nke a bụ ihe nkịtị ma enwere ike ịgwọ ya. Biko soro ndị ọrụ ahụike, nọọsụ, ma ọ bụ dọkịta.",
+      "scoreLow": "Nnomba gị dị mma, mana ọ bụrụ na ị hụ onwe gị na-ahlọ, na-adịghị mma, ma ọ bụ dịghị ka onwe gị, biko kpọtụrụ ndị ọrụ ahụike.",
+      "helpline": "Ị nwekwara ike ikpọ dọkịta ma ọ bụ ndị ọrụ ahụike n'ụlọọgwụ kacha nso gị."
+    },
+    "complementaryFeeding": {
+      "title": "Ịmalite Nri Siri Ike",
+      "subtitle": "Site n'ọnwa isii — gaa n'ihu ara ruo afọ 2",
+      "intro": "N'ọnwa isii, nwa gị atọrọla ụmụ maka nri dị nro n'akụkụ ara. Bido na ogi/akamu a kwalitere, agwa a tọgbụrụ, ji a tọgbụrụ, ma ọ bụ unere chín a tọgbụrụ."
+    }
+  }
+}

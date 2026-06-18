@@ -1,0 +1,39 @@
+# Supabase project config — fill in your project details after `supabase link`
+# https://supabase.com/docs/reference/cli/config
+
+[project]
+# Your Supabase project reference ID (found in Project Settings → General)
+# Set via: supabase link --project-ref YOUR_PROJECT_REF
+# id = "YOUR_PROJECT_REF"
+
+[api]
+# Expose a REST API endpoint for all tables in the `public` schema
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "mumguide://"
+additional_redirect_urls = [
+  "mumguide://**",
+  "exp+mumguide://**",
+  "https://mumguide-api.vercel.app/**"
+]
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = false
+enable_confirmations = false   # OTP flow — confirmations sent as 6-digit codes
+
+[auth.sms]
+enabled = false

@@ -1,0 +1,188 @@
+{
+  "common": {
+    "appName": "MumGuide",
+    "continue": "Tẹsiwaju",
+    "back": "Pada",
+    "save": "Fi pamọ",
+    "cancel": "Fagilee",
+    "done": "Parí",
+    "loading": "Nduro...",
+    "error": "Nkan ṣàṣìṣe. Jọwọ gbiyanjú lẹẹkansí.",
+    "retry": "Gbiyanjú lẹẹkansí",
+    "close": "Pa",
+    "seeAll": "Wo gbogbo rẹ",
+    "weeks": "ọsẹ",
+    "days": "ọjọ",
+    "months": "oṣu",
+    "week": "ọsẹ",
+    "day": "ọjọ",
+    "month": "oṣu",
+    "free": "Ọfẹ",
+    "urgent": "PÀÁ PÀÁ",
+    "disclaimer": "MumGuide pese alaye ilera nikan. Ẹ máa tẹ dókítà, nọọsi, tabi agbẹbi rẹ ní gbogbo igba."
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Ẹ káábọ sí MumGuide",
+      "subtitle": "Ẹlẹgbẹ rẹ tí o gbẹkẹle fún oyún àti ọdún àkọ́kọ́ ọmọ rẹ",
+      "getStarted": "Bẹrẹ"
+    },
+    "language": {
+      "title": "Yan Èdè Rẹ",
+      "subtitle": "Yan èdè tí o fẹ́ lo"
+    },
+    "status": {
+      "title": "Sọ Nipa Ara Rẹ",
+      "subtitle": "Kí a lè fún ọ ní alaye tó tọ",
+      "pregnant": "Mo loyun",
+      "delivered": "Ọmọ mi ti wá"
+    },
+    "dates": {
+      "titlePregnant": "Ìgbà wo ni a retí ọmọ?",
+      "titleDelivered": "Ìgbà wo ni a bí ọmọ rẹ?",
+      "dueDateLabel": "Ọjọ tí a retí ọmọ",
+      "dobLabel": "Ọjọ ìbí ọmọ",
+      "lastPeriodLabel": "Ọjọ àkọ́kọ́ oṣu to kọjá",
+      "orUseLMP": "Tàbí lò ọjọ àkọ́kọ́ oṣu to kọjá",
+      "orUseDueDate": "Tàbí tẹ ọjọ tí a retí ọmọ tààrà"
+    },
+    "complete": {
+      "title": "Ó fẹ́rẹ parí!",
+      "subtitle": "Ṣẹda àkáùntì rẹ láti fi ìtẹsíwájú rẹ pamọ"
+    }
+  },
+  "auth": {
+    "emailTitle": "Tẹ Ímeèlì Rẹ",
+    "emailSubtitle": "A ó fi kóòdù kan tí ó ṣẹ̀ṣẹ̀ ṣe ránṣẹ sí ọ",
+    "emailPlaceholder": "ímeèlì@rẹ.com",
+    "sendCode": "Firánṣẹ Kóòdù",
+    "verifyTitle": "Tẹ Kóòdù naa",
+    "verifySubtitle": "A ti firánṣẹ kóòdù nọmba mẹfa sí {{email}}",
+    "codePlaceholder": "000000",
+    "verify": "Jẹrísí",
+    "resend": "Tún Firánṣẹ Kóòdù",
+    "noEmail": "Ṣé o kò rí ímeèlì? Ṣàyẹ̀wò àpamọ spam rẹ."
+  },
+  "tabs": {
+    "home": "Ile",
+    "journey": "Ìrìn-ajò Mi",
+    "ask": "Béèrè",
+    "vaccines": "Àjẹsára",
+    "findCare": "Wa Ìtọ́jú"
+  },
+  "home": {
+    "pregnancyMode": {
+      "weekTitle": "O loyun ọsẹ {{week}}",
+      "babyDevelopment": "Ọmọ Rẹ Ọsẹ Yìí",
+      "motherActions": "Ohun Tó Yẹ Kí O Ṣe Ọsẹ Yìí",
+      "nextVisit": "Ìbẹ̀wò Ilé Ìwòsàn Tó Ń Bọ",
+      "contactNumber": "Ìbẹ̀wò {{number}}"
+    },
+    "vaccineMode": {
+      "babyAge": "Ọmọ rẹ jẹ {{age}}",
+      "nextVaccine": "Àjẹsára Tó Ń Bọ",
+      "vaccineHistory": "Ìtàn Àjẹsára",
+      "dueIn": "Tó ọjọ {{days}} sí i",
+      "dueToday": "Ọjọ rẹ jẹ lónìí!",
+      "overdue": "Kọjá ọjọ {{days}}"
+    },
+    "quickAccess": {
+      "askQuestion": "Béèrè Ìbéèrè",
+      "dangerSigns": "Àmì Ìpayà",
+      "findCare": "Wa Ilé Ìwòsàn",
+      "vaccines": "Ìlànà Àjẹsára"
+    }
+  },
+  "dangerSigns": {
+    "title": "Àmì Ìpayà",
+    "subtitle": "Tí o bá rí eyikeyi nínú wọ̀nyí, lọ sí ilé ìwòsàn LÁÀ LÁÀ — òru tàbí ọsán",
+    "categories": {
+      "pregnancy": "Nígbà Oyún",
+      "labour": "Nígbà Ìbímọ",
+      "postpartum": "Lẹ́yìn Ìbímọ",
+      "newborn": "Àmì Ìkilọ̀ Ọmọ Tuntun"
+    },
+    "callForHelp": "Pè Fún Ìrànwọ́ Báyìí",
+    "goToHospital": "Lọ Sí Ilé Ìwòsàn LÁÀ LÁÀ"
+  },
+  "journey": {
+    "title": "Ìrìn-ajò Mi",
+    "sections": {
+      "antenatal": "Ìtọ́jú Ṣíwájú Ìbímọ",
+      "labour": "Ìbímọ àti Ìgbélérú",
+      "postpartum": "Ìmúpadàbọ̀sípò (Ọsẹ 1–6)",
+      "vaccinations": "Àjẹsára Ọmọ"
+    },
+    "contactCompleted": "Parí",
+    "contactUpcoming": "Tó Ń Bọ",
+    "contactCurrent": "Ìbẹ̀wò Tó Ń Bọ"
+  },
+  "vaccines": {
+    "title": "Ìlànà Àjẹsára",
+    "subtitle": "Ètò Ajẹsára Orílẹ̀-èdè Nàìjíríà",
+    "allFree": "Gbogbo àjẹsára ìtọ́jú jẹ ỌFẸ̀ ní ilé ìwòsàn ìjọba",
+    "markGiven": "Samí gẹ́gẹ́ bí a ti fún",
+    "given": "A ti fún",
+    "upcoming": "Tó ń bọ",
+    "due": "Àkókò rẹ Dé Báyìí",
+    "catchUp": {
+      "title": "Àjẹsára Sọnù?",
+      "body": "Má bẹ̀rẹ̀ ìlànà náà lẹẹkansí. Lọ sí ilé ìwòsàn rẹ lẹ́sẹkẹsẹ. Oṣiṣẹ́ ilera yóò ṣẹdá ìlànà tuntun fún ọ."
+    },
+    "sideEffects": {
+      "title": "Lẹ́yìn Àjẹsára",
+      "mild": "Ìṣòro kéékéré (àdánwò): irora ní ojúbọ abẹrẹ, ìbà kéékéré, ìbínú",
+      "manage": "Fún ọmọ omi àti wàrà ọmu síiwájú síi. Paracetamol tí oṣiṣẹ́ ilera rẹ bá sọ.",
+      "urgent": "Lọ sí ilé ìwòsàn tí: ìbà gíga, ijó, ákókò kígbe títí, wó lulẹ̀, tàbí àmì ìgbẹ̀gbẹ́"
+    }
+  },
+  "ask": {
+    "title": "Béèrè MamaBot",
+    "disclaimer": "MamaBot pese alaye ilera gbogbogbo nikan. Ẹ máa tẹ dókítà fún ìtọ́jú.",
+    "placeholder": "Tẹ ìbéèrè rẹ níbí...",
+    "send": "Firánṣẹ",
+    "warmingUp": "Olùrànwọ́ AI wa ń jí. Jọwọ béèrè ìbéèrè rẹ lẹẹkansí lẹ́yìn ìṣẹ́jú àáádọ́ta.",
+    "offlineMessage": "MamaBot nilo asopọ ìnẹ́tì.",
+    "errorMessage": "MamaBot kò lè dáhùn báyìí. Jọwọ gbiyanjú lẹẹkansí.",
+    "topicToggle": {
+      "pregnancy": "Oyún",
+      "vaccine": "Àjẹsára"
+    },
+    "welcome": "Pẹlẹ o! Mo jẹ MamaBot. Mo lè dáhùn ìbéèrè nípa oyún rẹ, ilera ọmọ rẹ, àti àjẹsára. Kí ni o fẹ́ mọ̀?"
+  },
+  "findCare": {
+    "title": "Wa Ilé Ìwòsàn",
+    "subtitle": "Awọn ilé ìwòsàn ilera àsà tó wà nítòsí rẹ",
+    "locationPermission": "MumGuide nilo ipo rẹ láti wá awọn ilé ìwòsàn tó wà nítòsí",
+    "enableLocation": "Mú Ipo Ṣiṣẹ́",
+    "searching": "Ń wá awọn ilé ìwòsàn tó wà nítòsí rẹ...",
+    "noResults": "A kò rí ilé ìwòsàn tó wà nítòsí. Béèrè lọ́wọ́ agbẹ̀bí tàbí oṣiṣẹ́ ilera rẹ.",
+    "directions": "Gba Ìtọ́sọ́nà"
+  },
+  "postpartum": {
+    "recovery": {
+      "title": "Ìmúpadàbọ̀sípò Rẹ",
+      "subtitle": "Ohun tó ń ṣẹlẹ̀ ní ọsẹ lẹ́yìn ìbímọ"
+    },
+    "breastfeeding": {
+      "title": "Ìtọ́sọ́nà Ìfọ́jẹ Ọmọ",
+      "exclusive": "Fọ́ ọmọ ni ọmu nikan fún oṣu mẹfa àkọ́kọ́ — wàrà ọmu nikan, kò sí omi",
+      "latch": "Ìfọwọra tó dára: ẹnu ọmọ gbọdọ̀ bo ọ́mu àti àgbègbè dúdú (areola)",
+      "frequency": "Fọ́ ọmọ nígbàkúgbà tó bá fẹ́ — ó kéré tán ìgbà 8–12 ní wákàtí 24",
+      "duration": "Jẹ ọmọ mu ní ẹgbẹ́ kan títí tó fi ní sí kí o wọ ìkẹta"
+    },
+    "epds": {
+      "title": "Báwo Ni O Ṣe Ní Ìmọ̀lára?",
+      "subtitle": "Ìwọ̀n kéré yìí n ràn ọ́ lọ́wọ́ láti mọ ìlera ọkàn rẹ",
+      "disclaimer": "Ohun tó ṣe wé ìdánwò ni èyí, kì í ṣe àfidámọ̀. Tí o bá ń ṣẹgàn, jọwọ sọ̀rọ̀ pẹ̀lú oṣiṣẹ́ ilera — o kò nìkan.",
+      "scoreHigh": "Ìdánilójú rẹ dábàá pé o lè ń ní àwọn ìṣòro ẹ̀mí. Èyí jẹ́ wọ́pọ̀ àti tí a lè tọ́jú. Jọwọ sọ̀rọ̀ pẹ̀lú oṣiṣẹ́ ilera, nọọsi, tàbí dókítà.",
+      "scoreLow": "Ìdánilójú rẹ dára, ṣùgbọ́n tí o bá rí ara rẹ ní ìdààmú, ìbànújẹ, tàbí àìjọra, jọwọ kan oṣiṣẹ́ ilera.",
+      "helpline": "O tún lè pe dókítà tàbí oṣiṣẹ́ ilera ní ilé ìwòsàn tó wà nítòsí rẹ."
+    },
+    "complementaryFeeding": {
+      "title": "Bẹ̀rẹ̀ Oúnjẹ Dídímu",
+      "subtitle": "Láti oṣu mẹfa — tẹ̀síwájú ìfọ́jẹ ọmọ títí di ọdún 2",
+      "intro": "Ní oṣu mẹfa, ọmọ rẹ ti ṣetán fún oúnjẹ rírọ pẹlu wàrà ọmu. Bẹ̀rẹ̀ pẹlu ogi/akamu tí a mú dára, ẹ̀wà tí a fi omi ṣe, iyán tí a fi omi ṣe, tàbí ọgẹ̀dẹ̀ chín tí a fi omi ṣe."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "functions": {
+    "api/src/*.ts": {
+      "runtime": "nodejs22.x",
+      "maxDuration": 60
+    }
+  },
+  "routes": [
+    { "src": "/api/ask", "dest": "/api/src/ask.ts" },
+    { "src": "/api/register-token", "dest": "/api/src/register-token.ts" },
+    { "src": "/api/send-reminder", "dest": "/api/src/send-reminder.ts" },
+    { "src": "/api/delete-account", "dest": "/api/src/delete-account.ts" }
+  ],
+  "crons": [
+    {
+      "path": "/api/send-reminder",
+      "schedule": "0 8 * * *"
+    }
+  ]
+}

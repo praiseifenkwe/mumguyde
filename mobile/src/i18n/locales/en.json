@@ -1,0 +1,188 @@
+{
+  "common": {
+    "appName": "MumGuide",
+    "continue": "Continue",
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "done": "Done",
+    "loading": "Loading...",
+    "error": "Something went wrong. Please try again.",
+    "retry": "Try Again",
+    "close": "Close",
+    "seeAll": "See All",
+    "weeks": "weeks",
+    "days": "days",
+    "months": "months",
+    "week": "week",
+    "day": "day",
+    "month": "month",
+    "free": "Free",
+    "urgent": "URGENT",
+    "disclaimer": "MumGuide provides health information only. Always see a doctor, nurse, or midwife for medical care."
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Welcome to MumGuide",
+      "subtitle": "Your trusted companion for pregnancy and your baby's first year",
+      "getStarted": "Get Started"
+    },
+    "language": {
+      "title": "Choose Your Language",
+      "subtitle": "Select the language you are most comfortable with"
+    },
+    "status": {
+      "title": "Tell Us About You",
+      "subtitle": "So we can show you the right information",
+      "pregnant": "I am pregnant",
+      "delivered": "My baby has arrived"
+    },
+    "dates": {
+      "titlePregnant": "When is Your Baby Due?",
+      "titleDelivered": "When Was Your Baby Born?",
+      "dueDateLabel": "Estimated Due Date",
+      "dobLabel": "Baby's Date of Birth",
+      "lastPeriodLabel": "First Day of Last Period",
+      "orUseLMP": "Or use Last Menstrual Period",
+      "orUseDueDate": "Or enter Due Date directly"
+    },
+    "complete": {
+      "title": "Almost There!",
+      "subtitle": "Create your account to save your progress"
+    }
+  },
+  "auth": {
+    "emailTitle": "Enter Your Email",
+    "emailSubtitle": "We'll send you a one-time code to sign in",
+    "emailPlaceholder": "your@email.com",
+    "sendCode": "Send Code",
+    "verifyTitle": "Enter the Code",
+    "verifySubtitle": "We sent a 6-digit code to {{email}}",
+    "codePlaceholder": "000000",
+    "verify": "Verify",
+    "resend": "Resend Code",
+    "noEmail": "Didn't get the email? Check your spam folder."
+  },
+  "tabs": {
+    "home": "Home",
+    "journey": "My Journey",
+    "ask": "Ask",
+    "vaccines": "Vaccines",
+    "findCare": "Find Care"
+  },
+  "home": {
+    "pregnancyMode": {
+      "weekTitle": "You are {{week}} weeks pregnant",
+      "babyDevelopment": "Your Baby This Week",
+      "motherActions": "What To Do This Week",
+      "nextVisit": "Next Antenatal Visit",
+      "contactNumber": "Contact {{number}}"
+    },
+    "vaccineMode": {
+      "babyAge": "Your baby is {{age}}",
+      "nextVaccine": "Next Vaccine Due",
+      "vaccineHistory": "Vaccine History",
+      "dueIn": "Due in {{days}} days",
+      "dueToday": "Due today!",
+      "overdue": "Overdue by {{days}} days"
+    },
+    "quickAccess": {
+      "askQuestion": "Ask a Question",
+      "dangerSigns": "Danger Signs",
+      "findCare": "Find Health Center",
+      "vaccines": "Full Schedule"
+    }
+  },
+  "dangerSigns": {
+    "title": "Danger Signs",
+    "subtitle": "If you notice any of these, go to a hospital IMMEDIATELY — day or night",
+    "categories": {
+      "pregnancy": "During Pregnancy",
+      "labour": "During Labour",
+      "postpartum": "After Delivery",
+      "newborn": "Newborn Warning Signs"
+    },
+    "callForHelp": "Call for Help Now",
+    "goToHospital": "Go to Hospital Immediately"
+  },
+  "journey": {
+    "title": "My Journey",
+    "sections": {
+      "antenatal": "Antenatal Care",
+      "labour": "Labour & Delivery",
+      "postpartum": "Recovery (Weeks 1–6)",
+      "vaccinations": "Baby's Vaccinations"
+    },
+    "contactCompleted": "Completed",
+    "contactUpcoming": "Upcoming",
+    "contactCurrent": "Next Visit"
+  },
+  "vaccines": {
+    "title": "Vaccine Schedule",
+    "subtitle": "Nigeria's National Immunization Programme",
+    "allFree": "All routine vaccines are FREE at government health facilities",
+    "markGiven": "Mark as Given",
+    "given": "Given",
+    "upcoming": "Upcoming",
+    "due": "Due Now",
+    "catchUp": {
+      "title": "Missed a Vaccine?",
+      "body": "Do not restart the series. Visit your health center as soon as possible. The health worker will create a catch-up schedule."
+    },
+    "sideEffects": {
+      "title": "After the Vaccine",
+      "mild": "Mild reactions (normal): soreness at injection site, low-grade fever, fussiness",
+      "manage": "Give extra fluids and breastfeeds. Paracetamol if advised by your health worker.",
+      "urgent": "Go to hospital if: high fever, convulsions, non-stop crying for hours, collapse, or signs of allergic reaction"
+    }
+  },
+  "ask": {
+    "title": "Ask MamaBot",
+    "disclaimer": "MamaBot gives general health information only. Always see a doctor for medical advice.",
+    "placeholder": "Type your question here...",
+    "send": "Send",
+    "warmingUp": "Our AI assistant is warming up. Please ask your question again in 30 seconds.",
+    "offlineMessage": "MamaBot requires an internet connection.",
+    "errorMessage": "MamaBot could not answer right now. Please try again.",
+    "topicToggle": {
+      "pregnancy": "Pregnancy",
+      "vaccine": "Vaccines"
+    },
+    "welcome": "Hello! I am MamaBot. I can answer questions about your pregnancy, your baby's health, and vaccinations. What would you like to know?"
+  },
+  "findCare": {
+    "title": "Find Health Center",
+    "subtitle": "Primary health centers near you",
+    "locationPermission": "MumGuide needs your location to find nearby health centers",
+    "enableLocation": "Enable Location",
+    "searching": "Finding health centers near you...",
+    "noResults": "No health centers found nearby. Try expanding your search or ask your community health worker.",
+    "directions": "Get Directions"
+  },
+  "postpartum": {
+    "recovery": {
+      "title": "Your Recovery",
+      "subtitle": "What to expect in the weeks after delivery"
+    },
+    "breastfeeding": {
+      "title": "Breastfeeding Guide",
+      "exclusive": "Exclusive breastfeeding for the first 6 months — breast milk only, no water",
+      "latch": "A good latch: baby's mouth covers the nipple AND the dark area (areola)",
+      "frequency": "Feed on demand — at least 8–12 times in 24 hours",
+      "duration": "Let baby feed until satisfied on one side before switching"
+    },
+    "epds": {
+      "title": "How Are You Feeling?",
+      "subtitle": "This short check-in helps you understand your emotional wellbeing",
+      "disclaimer": "This is a screening tool, not a diagnosis. If you are struggling, please talk to a health worker — you are not alone.",
+      "scoreHigh": "Your score suggests you may be experiencing some emotional difficulties. This is common and treatable. Please speak with a health worker, nurse, or doctor soon.",
+      "scoreLow": "Your score looks okay, but if you ever feel overwhelmed, sad, or unlike yourself, please reach out to a health worker.",
+      "helpline": "You can also call a doctor or health worker at your nearest facility."
+    },
+    "complementaryFeeding": {
+      "title": "Starting Solid Foods",
+      "subtitle": "From 6 months — continue breastfeeding until 2 years",
+      "intro": "At 6 months, your baby is ready for soft foods alongside breast milk. Start with enriched pap (ogi/akamu), mashed beans, mashed yam, or ripe mashed banana."
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "mumguide",
+  "private": true,
+  "scripts": {
+    "mobile": "cd mobile && npx expo start",
+    "api:dev": "cd api && npx vercel dev",
+    "seed": "cd supabase/seed && npx tsx run-seed.ts",
+    "types": "npx supabase gen types typescript --project-id $PROJECT_ID > mobile/src/types/database.ts",
+    "lint": "npx eslint mobile/src api/src --ext .ts,.tsx"
+  }
+}

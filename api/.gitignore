@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# Vercel
+.vercel/
+
+# build output
+dist/
+*.tsbuildinfo
+
+# local env files
+.env
+.env*.local
+
+# debug
+npm-debug.*
+
+# macOS
+.DS_Store

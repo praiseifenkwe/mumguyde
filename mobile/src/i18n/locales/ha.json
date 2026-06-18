@@ -1,0 +1,188 @@
+{
+  "common": {
+    "appName": "MumGuide",
+    "continue": "Ci gaba",
+    "back": "Koma",
+    "save": "Ajiye",
+    "cancel": "Soke",
+    "done": "An kammala",
+    "loading": "Ana jira...",
+    "error": "Wani abu ya kasa. Don Allah sake gwadawa.",
+    "retry": "Sake gwadawa",
+    "close": "Rufe",
+    "seeAll": "Duba duka",
+    "weeks": "makonni",
+    "days": "kwanaki",
+    "months": "watanni",
+    "week": "mako",
+    "day": "rana",
+    "month": "wata",
+    "free": "Kyauta",
+    "urgent": "GAGGAWA",
+    "disclaimer": "MumGuide yana ba da bayani game da lafiya kawai. Koyaushe je wurin likita, mai jinya, ko ungozoma don kulawa."
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Barka da zuwa MumGuide",
+      "subtitle": "Abokiyar amininka don ciki da shekara ta farko ta ɗanki",
+      "getStarted": "Fara"
+    },
+    "language": {
+      "title": "Zaɓi Yarenka",
+      "subtitle": "Zaɓi harshen da kake jin daɗin amfani da shi"
+    },
+    "status": {
+      "title": "Faɗa Mana Game da Kai",
+      "subtitle": "Don mu nuna muku bayanin da ya dace",
+      "pregnant": "Ina da ciki",
+      "delivered": "An haifi ɗana"
+    },
+    "dates": {
+      "titlePregnant": "Yaushe za a haifi ɗanka?",
+      "titleDelivered": "Yaushe aka haifi ɗanka?",
+      "dueDateLabel": "Ranar da ake tsammani",
+      "dobLabel": "Ranar haihuwar ɗa",
+      "lastPeriodLabel": "Ranar farko ta al'adar jini ta ƙarshe",
+      "orUseLMP": "Ko yi amfani da al'adar jini ta ƙarshe",
+      "orUseDueDate": "Ko shigar da ranar da ake tsammani kai tsaye"
+    },
+    "complete": {
+      "title": "Kusan kammala!",
+      "subtitle": "Ƙirƙiri asusunka don ajiye ci gaban ka"
+    }
+  },
+  "auth": {
+    "emailTitle": "Shigar da Imel ɗinka",
+    "emailSubtitle": "Za mu aika maka lambar sirri ta amfani guda ɗaya",
+    "emailPlaceholder": "imelinka@misali.com",
+    "sendCode": "Aika Lambar Sirri",
+    "verifyTitle": "Shigar da Lambar Sirri",
+    "verifySubtitle": "Mun aika lambar sirri ta lamba shida zuwa {{email}}",
+    "codePlaceholder": "000000",
+    "verify": "Tabbatar",
+    "resend": "Sake Aika Lambar Sirri",
+    "noEmail": "Ba ka karɓi imel ba? Duba akwatin spam ɗinka."
+  },
+  "tabs": {
+    "home": "Gida",
+    "journey": "Tafiyata",
+    "ask": "Tambaya",
+    "vaccines": "Allurar rigakafi",
+    "findCare": "Nemi Kulawa"
+  },
+  "home": {
+    "pregnancyMode": {
+      "weekTitle": "Kana ciki mako {{week}}",
+      "babyDevelopment": "Ɗanka A Wannan Mako",
+      "motherActions": "Abin da Za Ki Yi A Wannan Mako",
+      "nextVisit": "Ziyarar Asibitoci Mai Zuwa",
+      "contactNumber": "Ziyara {{number}}"
+    },
+    "vaccineMode": {
+      "babyAge": "Ɗanka yana da {{age}}",
+      "nextVaccine": "Allurar rigakafi ta gaba",
+      "vaccineHistory": "Tarihin allurar rigakafi",
+      "dueIn": "Za ta zo cikin kwanaki {{days}}",
+      "dueToday": "Ranar ta zo yau!",
+      "overdue": "An wuce kwanaki {{days}}"
+    },
+    "quickAccess": {
+      "askQuestion": "Yi Tambaya",
+      "dangerSigns": "Alamomin Haɗari",
+      "findCare": "Nemi Asibiti",
+      "vaccines": "Tsarin Allurar Rigakafi"
+    }
+  },
+  "dangerSigns": {
+    "title": "Alamomin Haɗari",
+    "subtitle": "Idan ka ga kowane ɗaya daga cikin waɗannan, je asibiti YANZU — da dare ko rana",
+    "categories": {
+      "pregnancy": "A Lokacin Ciki",
+      "labour": "A Lokacin Haihuwa",
+      "postpartum": "Bayan Haihuwa",
+      "newborn": "Alamomin Gargaɗi na Jariiri"
+    },
+    "callForHelp": "Kira Taimako Yanzu",
+    "goToHospital": "Je Asibiti YANZU"
+  },
+  "journey": {
+    "title": "Tafiyata",
+    "sections": {
+      "antenatal": "Kulawan Mahaifa",
+      "labour": "Haihuwa da Nakuda",
+      "postpartum": "Wararka (Makonni 1–6)",
+      "vaccinations": "Alluran Rigakafi na Jariiri"
+    },
+    "contactCompleted": "An kammala",
+    "contactUpcoming": "Mai zuwa",
+    "contactCurrent": "Ziyara mai zuwa"
+  },
+  "vaccines": {
+    "title": "Tsarin Allurar Rigakafi",
+    "subtitle": "Shirin Allurar Rigakafi na Ƙasa na Najeriya",
+    "allFree": "Duk alluran rigakafi na yau da kullun KYAUTA ne a cibiyoyin lafiya na gwamnati",
+    "markGiven": "Alama a matsayin an bayar",
+    "given": "An bayar",
+    "upcoming": "Mai zuwa",
+    "due": "Lokaci Ya Yi",
+    "catchUp": {
+      "title": "Allurar rigakafi ta ɓace?",
+      "body": "Kada ki sake farawa. Je wurin cibiyar lafiyar ku da wuri-wuri. Ma'aikacin lafiya zai ƙirƙiri jadawalin ragowa a gare ki."
+    },
+    "sideEffects": {
+      "title": "Bayan Allurar Rigakafi",
+      "mild": "Martani masu laushi (al'ada): ciwo a wurin allura, ƙananan zazzaɓi, rashin lafiya",
+      "manage": "Ba jariiri ruwa da madara mai yawa. Paracetamol idan ma'aikacin lafiyar ku ya ba da shawara.",
+      "urgent": "Je asibiti idan: zazzaɓi mai tsanani, farfaɗo, kuka maras tsayuwa, faɗuwa, ko alamomin rashin lafiya mai tsanani"
+    }
+  },
+  "ask": {
+    "title": "Tambaya MamaBot",
+    "disclaimer": "MamaBot tana ba da bayanan lafiya na gaba ɗaya kawai. Don Allah je wurin likita don shawara ta lafiya.",
+    "placeholder": "Rubuta tambayarka anan...",
+    "send": "Aika",
+    "warmingUp": "Mataimakin AI namu yana dumi. Don Allah sake tambayarka bayan daƙiƙa 30.",
+    "offlineMessage": "MamaBot yana buƙatar haɗin intanet.",
+    "errorMessage": "MamaBot ba zai iya amsa yanzu ba. Don Allah sake gwadawa.",
+    "topicToggle": {
+      "pregnancy": "Ciki",
+      "vaccine": "Allurar rigakafi"
+    },
+    "welcome": "Sannu! Ni ne MamaBot. Zan iya amsa tambayoyi game da cikinka, lafiyar ɗanka, da alluran rigakafi. Me kake son sani?"
+  },
+  "findCare": {
+    "title": "Nemi Asibiti",
+    "subtitle": "Asibitoci na lafiya na farko mafi kusa da kai",
+    "locationPermission": "MumGuide na buƙatar wurinka don nemo asibitoci mafi kusa",
+    "enableLocation": "Kunna Wuri",
+    "searching": "Ana nemo asibitoci mafi kusa da kai...",
+    "noResults": "Ba a samu asibiti a kusa ba. Tambayi ma'aikacin lafiyar al'ummarku.",
+    "directions": "Sami Jagora"
+  },
+  "postpartum": {
+    "recovery": {
+      "title": "Wararkarka",
+      "subtitle": "Abin da ake tsammani a makonni bayan haihuwa"
+    },
+    "breastfeeding": {
+      "title": "Jagoran Shayarwa",
+      "exclusive": "Ciyarwa da nono kawai na watanni shida na farko — madara nono kawai, babu ruwa",
+      "latch": "Hadawa mai kyau: bakin jariiri ya kamata ya rufe ƙirji da yankin duhu (areola)",
+      "frequency": "Ciyar a duk lokacin da jariiri ya nemi — aƙalla sau 8–12 cikin awanni 24",
+      "duration": "Bari jariiri ya sha daga gefe ɗaya har ya gamsu kafin ya canza"
+    },
+    "epds": {
+      "title": "Yaya Kuke Ji?",
+      "subtitle": "Wannan ɗan gwajin yana taimakon ku fahimtar lafiyar motsin zuciyarku",
+      "disclaimer": "Wannan kayan aikin gwaji ne, ba ganewar asali ba. Idan kuna da wahala, don Allah yi magana da ma'aikacin lafiya — ba ku kaɗai ba.",
+      "scoreHigh": "Makin ku yana nuna cewa kuna iya fuskantar wasu matsalolin tunani. Wannan abu ne gama-gari kuma ana iya warkewa. Don Allah yi magana da ma'aikacin lafiya, mai jinya, ko likita.",
+      "scoreLow": "Makin ku yana da kyau, amma idan kun taɓa jin damuwa, baƙin ciki, ko ba ku yi kama da kanku ba, don Allah tuntubi ma'aikacin lafiya.",
+      "helpline": "Kuna iya kiran likita ko ma'aikacin lafiya a cibiyar lafiyar ku mafi kusa."
+    },
+    "complementaryFeeding": {
+      "title": "Fara Abinci Mai Ƙarfi",
+      "subtitle": "Daga watanni shida — ci gaba da shayarwa har zuwa shekara 2",
+      "intro": "A watanni shida, jariirinku ya shirya don abinci mai taushi tare da madara. Fara da ogi/akamu mai arziƙi, wake da aka niƙa, doya da aka niƙa, ko ayaba da aka niƙa."
+    }
+  }
+}
