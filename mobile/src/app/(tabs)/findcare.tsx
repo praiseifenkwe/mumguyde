@@ -5,6 +5,7 @@ import * as Location from 'expo-location';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeArea } from '../../components/ui/SafeArea';
+import { MenuButton } from '../../components/navigation/MenuButton';
 import { useTheme } from '../../hooks/useTheme';
 import type { ThemeColors } from '../../hooks/useTheme';
 
@@ -98,7 +99,10 @@ export default function FindCareScreen() {
   return (
     <SafeArea edges={['top']}>
       <View style={styles.header}>
-        <Text style={styles.title}>{t('findCare.title')}</Text>
+        <View style={styles.titleRow}>
+          <MenuButton />
+          <Text style={styles.title}>{t('findCare.title')}</Text>
+        </View>
         <Text style={styles.subtitle}>{t('findCare.subtitle')}</Text>
       </View>
 
@@ -156,7 +160,8 @@ export default function FindCareScreen() {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    header: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 12 },
+    header: { paddingHorizontal: 12, paddingTop: 8, paddingBottom: 12 },
+    titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     title: { fontSize: 22, fontWeight: '700', color: colors.text },
     subtitle: { fontSize: 13, color: colors.textSecondary, marginTop: 4 },
     map: { flex: 1 },

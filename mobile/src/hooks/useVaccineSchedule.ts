@@ -15,7 +15,10 @@ export function useVaccineSchedule(babyAgeDays: number, language: Language, user
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!userId) return;
+    if (!userId) {
+      setLoading(false);
+      return;
+    }
 
     async function load() {
       const cacheKey = `vaccine:${language}`;

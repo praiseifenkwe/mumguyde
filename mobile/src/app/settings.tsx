@@ -9,10 +9,12 @@ import {
   Alert,
   Platform,
   ActivityIndicator,
+  Modal,
+  Pressable,
 } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { format, addWeeks, isValid, parseISO } from 'date-fns';
+import { format, isValid, parseISO } from 'date-fns';
 import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
 import { SafeArea } from '../components/ui/SafeArea';
 import { useTheme } from '../hooks/useTheme';
@@ -23,11 +25,11 @@ import { useAuthStore } from '../store/authStore';
 import i18n from '../i18n';
 import type { Language, UserStatus } from '../types/app';
 
-const LANGUAGES: { code: Language; label: string }[] = [
-  { code: 'en', label: 'English' },
-  { code: 'yo', label: 'Yorùbá' },
-  { code: 'ig', label: 'Igbo' },
-  { code: 'ha', label: 'Hausa' },
+const LANGUAGES: { code: Language; label: string; nativeLabel: string }[] = [
+  { code: 'en', label: 'English', nativeLabel: 'English' },
+  { code: 'yo', label: 'Yoruba', nativeLabel: 'Yorùbá' },
+  { code: 'ig', label: 'Igbo', nativeLabel: 'Igbo' },
+  { code: 'ha', label: 'Hausa', nativeLabel: 'Hausa' },
 ];
 
 const THEME_MODES: { mode: ThemeMode; label: string; icon: string }[] = [
@@ -35,6 +37,13 @@ const THEME_MODES: { mode: ThemeMode; label: string; icon: string }[] = [
   { mode: 'dark', label: 'Dark', icon: 'moon-outline' },
   { mode: 'system', label: 'System', icon: 'phone-portrait-outline' },
 ];
+
+const STATUS_OPTIONS: { value: UserStatus; label: string; icon: string }[] = [
+  { value: 'pregnant', label: 'Pregnant', icon: 'human-pregnant' },
+  { value: 'delivered', label: 'Baby Arrived', icon: 'baby-face-outline' },
+];
+
+type ActiveSheet = 'language' | 'status' | null;
 
 export default function SettingsScreen() {
   const { t } = useTranslation();
@@ -53,10 +62,12 @@ export default function SettingsScreen() {
   );
   const [dateError, setDateError] = useState('');
   const [savingProfile, setSavingProfile] = useState(false);
+  const [activeSheet, setActiveSheet] = useState<ActiveSheet>(null);
 
   if (!profile) return null;
 
   async function handleLanguageChange(lang: Language) {
+    setActiveSheet(null);
     if (lang === profile!.language) return;
     setSavingLang(true);
     await i18n.changeLanguage(lang);
@@ -66,6 +77,13 @@ export default function SettingsScreen() {
       .eq('id', profile!.id);
     if (!error) updateProfile({ language: lang });
     setSavingLang(false);
+  }
+
+  function handleStatusChange(value: UserStatus) {
+    setActiveSheet(null);
+    setStatus(value);
+    setDateInput(value === 'pregnant' ? (profile!.due_date ?? '') : (profile!.baby_dob ?? ''));
+    setDateError('');
   }
 
   function parseDateInput(raw: string): Date | null {
@@ -110,7 +128,7 @@ export default function SettingsScreen() {
       updates.baby_dob = null;
     } else {
       if (date > today) {
-        setDateError("Birth date cannot be in the future");
+        setDateError('Birth date cannot be in the future');
         return;
       }
       updates.baby_dob = format(date, 'yyyy-MM-dd');
@@ -151,6 +169,9 @@ export default function SettingsScreen() {
     );
   }
 
+  const currentLanguage = LANGUAGES.find((l) => l.code === profile.language);
+  const currentStatusLabel = STATUS_OPTIONS.find((s) => s.value === status)?.label ?? '';
+
   return (
     <SafeArea edges={['top']}>
       <View style={styles.header}>
@@ -161,129 +182,145 @@ export default function SettingsScreen() {
           accessibilityLabel={t('common.close')}
           style={styles.closeBtn}
         >
-          <Text style={styles.closeBtnText}>{t('common.close')}</Text>
+          <Ionicons name="close" size={22} color={colors.text} />
         </TouchableOpacity>
       </View>
 
       <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
-        {/* Language */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Language / Ede / Asụsụ / Harshe</Text>
-          {savingLang && <ActivityIndicator size="small" color={colors.primary} style={styles.spinner} />}
-          <View style={styles.langGrid}>
-            {LANGUAGES.map((l) => (
-              <TouchableOpacity
-                key={l.code}
-                style={[styles.langBtn, profile.language === l.code && styles.langBtnActive]}
-                onPress={() => handleLanguageChange(l.code)}
-                accessibilityRole="button"
-                accessibilityLabel={l.label}
-              >
-                <Text style={[styles.langBtnText, profile.language === l.code && styles.langBtnTextActive]}>
-                  {l.label}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </View>
-
-        {/* Appearance */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Appearance</Text>
-          <View style={styles.themeRow}>
-            {THEME_MODES.map((opt) => (
-              <TouchableOpacity
-                key={opt.mode}
-                style={[styles.themeBtn, mode === opt.mode && styles.themeBtnActive]}
-                onPress={() => setMode(opt.mode)}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: mode === opt.mode }}
-                accessibilityLabel={opt.label}
-              >
-                <Ionicons
-                  name={opt.icon as any}
-                  size={20}
-                  color={mode === opt.mode ? colors.primary : colors.textSecondary}
-                />
-                <Text style={[styles.themeBtnText, mode === opt.mode && styles.themeBtnTextActive]}>
-                  {opt.label}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </View>
-
-        {/* Status & Date */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>My Status</Text>
-
-          <View style={styles.statusRow}>
-            <TouchableOpacity
-              style={[styles.statusBtn, status === 'pregnant' && styles.statusBtnActive]}
-              onPress={() => {
-                setStatus('pregnant');
-                setDateInput(profile.due_date ?? '');
-                setDateError('');
-              }}
-              accessibilityRole="button"
-            >
-              <Text style={[styles.statusBtnText, status === 'pregnant' && styles.statusBtnTextActive]}>
-                <MaterialCommunityIcons name="human-pregnant" size={14} color={status === 'pregnant' ? colors.primary : colors.textSecondary} /> Pregnant
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.statusBtn, status === 'delivered' && styles.statusBtnActive]}
-              onPress={() => {
-                setStatus('delivered');
-                setDateInput(profile.baby_dob ?? '');
-                setDateError('');
-              }}
-              accessibilityRole="button"
-            >
-              <Text style={[styles.statusBtnText, status === 'delivered' && styles.statusBtnTextActive]}>
-                <MaterialCommunityIcons name="baby-face-outline" size={14} color={status === 'delivered' ? colors.primary : colors.textSecondary} /> Baby Arrived
-              </Text>
-            </TouchableOpacity>
-          </View>
-
-          <Text style={styles.label}>
-            {status === 'pregnant' ? 'Estimated Due Date' : "Baby's Date of Birth"}
-          </Text>
-          <TextInput
-            style={[styles.input, dateError ? styles.inputError : null]}
-            value={dateInput}
-            onChangeText={(v) => { setDateInput(v); setDateError(''); }}
-            placeholder="YYYY-MM-DD"
-            placeholderTextColor={colors.textLight}
-            keyboardType={Platform.OS === 'ios' ? 'numbers-and-punctuation' : 'numeric'}
-            accessibilityLabel="Date input"
-          />
-          {dateError ? <Text style={styles.fieldError}>{dateError}</Text> : null}
-          <Text style={styles.hint}>Format: YYYY-MM-DD (e.g. 2025-06-01)</Text>
-
+        {/* Preferences group */}
+        <Text style={styles.groupLabel}>Preferences</Text>
+        <View style={styles.group}>
           <TouchableOpacity
-            style={[styles.saveBtn, savingProfile && styles.saveBtnDisabled]}
-            onPress={handleSaveProfile}
-            disabled={savingProfile}
+            style={styles.row}
+            onPress={() => setActiveSheet('language')}
             accessibilityRole="button"
+            accessibilityLabel="Change language"
           >
-            {savingProfile
-              ? <ActivityIndicator size="small" color={colors.white} />
-              : <Text style={styles.saveBtnText}>Save Changes</Text>
-            }
+            <View style={styles.rowIconBox}>
+              <Ionicons name="language-outline" size={18} color={colors.textSecondary} />
+            </View>
+            <Text style={styles.rowLabel}>Language</Text>
+            <View style={styles.rowRight}>
+              {savingLang ? (
+                <ActivityIndicator size="small" color={colors.primary} />
+              ) : (
+                <Text style={styles.rowValue}>{currentLanguage?.nativeLabel}</Text>
+              )}
+              <Ionicons name="chevron-forward" size={18} color={colors.textLight} />
+            </View>
           </TouchableOpacity>
+
+          <View style={styles.divider} />
+
+          <View style={styles.rowColumn}>
+            <View style={styles.rowColumnHeader}>
+              <View style={styles.rowIconBox}>
+                <Ionicons name="contrast-outline" size={18} color={colors.textSecondary} />
+              </View>
+              <Text style={styles.rowLabel}>Appearance</Text>
+            </View>
+            <View style={styles.segmented}>
+              {THEME_MODES.map((opt) => (
+                <TouchableOpacity
+                  key={opt.mode}
+                  style={[styles.segment, mode === opt.mode && styles.segmentActive]}
+                  onPress={() => setMode(opt.mode)}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: mode === opt.mode }}
+                  accessibilityLabel={opt.label}
+                >
+                  <Ionicons
+                    name={opt.icon as any}
+                    size={16}
+                    color={mode === opt.mode ? colors.primary : colors.textSecondary}
+                  />
+                  <Text style={[styles.segmentText, mode === opt.mode && styles.segmentTextActive]}>
+                    {opt.label}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </View>
         </View>
 
-        {/* Account */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Account</Text>
-          <Text style={styles.emailText}>{profile.email}</Text>
+        {/* Pregnancy status group */}
+        <Text style={styles.groupLabel}>My Status</Text>
+        <View style={styles.group}>
           <TouchableOpacity
-            style={styles.privacyLink}
+            style={styles.row}
+            onPress={() => setActiveSheet('status')}
+            accessibilityRole="button"
+            accessibilityLabel="Change status"
+          >
+            <View style={styles.rowIconBox}>
+              <MaterialCommunityIcons
+                name={status === 'pregnant' ? 'human-pregnant' : 'baby-face-outline'}
+                size={18}
+                color={colors.textSecondary}
+              />
+            </View>
+            <Text style={styles.rowLabel}>Status</Text>
+            <View style={styles.rowRight}>
+              <Text style={styles.rowValue}>{currentStatusLabel}</Text>
+              <Ionicons name="chevron-forward" size={18} color={colors.textLight} />
+            </View>
+          </TouchableOpacity>
+
+          <View style={styles.divider} />
+
+          <View style={styles.dateSection}>
+            <Text style={styles.label}>
+              {status === 'pregnant' ? 'Estimated Due Date' : "Baby's Date of Birth"}
+            </Text>
+            <TextInput
+              style={[styles.input, dateError ? styles.inputError : null]}
+              value={dateInput}
+              onChangeText={(v) => { setDateInput(v); setDateError(''); }}
+              placeholder="YYYY-MM-DD"
+              placeholderTextColor={colors.textLight}
+              keyboardType={Platform.OS === 'ios' ? 'numbers-and-punctuation' : 'numeric'}
+              accessibilityLabel="Date input"
+            />
+            {dateError ? <Text style={styles.fieldError}>{dateError}</Text> : null}
+            <Text style={styles.hint}>Format: YYYY-MM-DD (e.g. 2026-06-01)</Text>
+
+            <TouchableOpacity
+              style={[styles.saveBtn, savingProfile && styles.saveBtnDisabled]}
+              onPress={handleSaveProfile}
+              disabled={savingProfile}
+              accessibilityRole="button"
+            >
+              {savingProfile
+                ? <ActivityIndicator size="small" color={colors.white} />
+                : <Text style={styles.saveBtnText}>Save Changes</Text>
+              }
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* Account group */}
+        <Text style={styles.groupLabel}>Account</Text>
+        <View style={styles.group}>
+          <View style={styles.row}>
+            <View style={styles.rowIconBox}>
+              <Ionicons name="mail-outline" size={18} color={colors.textSecondary} />
+            </View>
+            <Text style={styles.rowLabel}>Email</Text>
+            <Text style={[styles.rowValue, styles.rowValueOnly]} numberOfLines={1}>{profile.email}</Text>
+          </View>
+
+          <View style={styles.divider} />
+
+          <TouchableOpacity
+            style={styles.row}
             onPress={() => router.push('/privacy')}
             accessibilityRole="button"
           >
-            <Text style={styles.privacyLinkText}>Privacy Policy</Text>
+            <View style={styles.rowIconBox}>
+              <Ionicons name="shield-checkmark-outline" size={18} color={colors.textSecondary} />
+            </View>
+            <Text style={styles.rowLabel}>Privacy Policy</Text>
+            <Ionicons name="chevron-forward" size={18} color={colors.textLight} />
           </TouchableOpacity>
         </View>
 
@@ -292,11 +329,57 @@ export default function SettingsScreen() {
           onPress={handleSignOut}
           accessibilityRole="button"
         >
+          <Ionicons name="log-out-outline" size={18} color={colors.danger} />
           <Text style={styles.signOutText}>Sign Out</Text>
         </TouchableOpacity>
 
         <View style={styles.bottomPad} />
       </ScrollView>
+
+      {/* Select sheets */}
+      <Modal visible={activeSheet === 'language'} transparent animationType="fade" onRequestClose={() => setActiveSheet(null)}>
+        <Pressable style={styles.sheetBackdrop} onPress={() => setActiveSheet(null)} />
+        <View style={styles.sheet}>
+          <Text style={styles.sheetTitle}>Language</Text>
+          {LANGUAGES.map((l) => (
+            <TouchableOpacity
+              key={l.code}
+              style={styles.sheetOption}
+              onPress={() => handleLanguageChange(l.code)}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: profile.language === l.code }}
+            >
+              <View>
+                <Text style={styles.sheetOptionText}>{l.nativeLabel}</Text>
+                {l.nativeLabel !== l.label && <Text style={styles.sheetOptionSubText}>{l.label}</Text>}
+              </View>
+              {profile.language === l.code && <Ionicons name="checkmark" size={20} color={colors.primary} />}
+            </TouchableOpacity>
+          ))}
+        </View>
+      </Modal>
+
+      <Modal visible={activeSheet === 'status'} transparent animationType="fade" onRequestClose={() => setActiveSheet(null)}>
+        <Pressable style={styles.sheetBackdrop} onPress={() => setActiveSheet(null)} />
+        <View style={styles.sheet}>
+          <Text style={styles.sheetTitle}>Status</Text>
+          {STATUS_OPTIONS.map((opt) => (
+            <TouchableOpacity
+              key={opt.value}
+              style={styles.sheetOption}
+              onPress={() => handleStatusChange(opt.value)}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: status === opt.value }}
+            >
+              <View style={styles.sheetOptionRow}>
+                <MaterialCommunityIcons name={opt.icon as any} size={18} color={colors.textSecondary} />
+                <Text style={styles.sheetOptionText}>{opt.label}</Text>
+              </View>
+              {status === opt.value && <Ionicons name="checkmark" size={20} color={colors.primary} />}
+            </TouchableOpacity>
+          ))}
+        </View>
+      </Modal>
     </SafeArea>
   );
 }
@@ -313,77 +396,63 @@ function createStyles(colors: ThemeColors) {
       borderBottomColor: colors.border,
     },
     title: { fontSize: 20, fontWeight: '700', color: colors.text },
-    closeBtn: { padding: 4 },
-    closeBtnText: { fontSize: 16, color: colors.primary, fontWeight: '600' },
+    closeBtn: { padding: 4, minWidth: 36, minHeight: 36, alignItems: 'center', justifyContent: 'center' },
     scroll: { flex: 1 },
-    section: {
-      paddingHorizontal: 16,
-      paddingVertical: 20,
-      borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+
+    groupLabel: {
+      fontSize: 13, fontWeight: '700', color: colors.textSecondary,
+      textTransform: 'uppercase', letterSpacing: 0.5,
+      marginTop: 24, marginBottom: 8, marginHorizontal: 16,
     },
-    sectionTitle: {
-      fontSize: 13,
-      fontWeight: '700',
-      color: colors.textSecondary,
-      textTransform: 'uppercase',
-      letterSpacing: 0.5,
-      marginBottom: 14,
-    },
-    spinner: { marginBottom: 8 },
-    langGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-    langBtn: {
-      paddingHorizontal: 20,
-      paddingVertical: 10,
-      borderRadius: 20,
-      borderWidth: 1.5,
-      borderColor: colors.border,
+    group: {
       backgroundColor: colors.surface,
-    },
-    langBtnActive: { borderColor: colors.primary, backgroundColor: colors.primaryLight },
-    langBtnText: { fontSize: 14, fontWeight: '600', color: colors.textSecondary },
-    langBtnTextActive: { color: colors.primary },
-    themeRow: { flexDirection: 'row', gap: 10 },
-    themeBtn: {
-      flex: 1,
-      paddingVertical: 14,
-      borderRadius: 12,
-      borderWidth: 1.5,
+      borderRadius: 14,
+      marginHorizontal: 16,
+      borderWidth: 1,
       borderColor: colors.border,
-      backgroundColor: colors.surface,
-      alignItems: 'center',
-      gap: 6,
+      overflow: 'hidden',
     },
-    themeBtnActive: { borderColor: colors.primary, backgroundColor: colors.primaryLight },
-    themeBtnText: { fontSize: 13, fontWeight: '600', color: colors.textSecondary },
-    themeBtnTextActive: { color: colors.primary },
-    statusRow: { flexDirection: 'row', gap: 12, marginBottom: 20 },
-    statusBtn: {
-      flex: 1,
-      paddingVertical: 12,
-      borderRadius: 12,
-      borderWidth: 1.5,
-      borderColor: colors.border,
-      backgroundColor: colors.surface,
-      alignItems: 'center',
+    divider: { height: 1, backgroundColor: colors.borderLight, marginLeft: 16 },
+
+    row: {
+      flexDirection: 'row', alignItems: 'center', gap: 12,
+      paddingHorizontal: 16, paddingVertical: 14, minHeight: 52,
     },
-    statusBtnActive: { borderColor: colors.primary, backgroundColor: colors.primaryLight },
-    statusBtnText: { fontSize: 14, fontWeight: '600', color: colors.textSecondary },
-    statusBtnTextActive: { color: colors.primary },
-    label: { fontSize: 15, fontWeight: '600', color: colors.text, marginBottom: 8 },
+    rowColumn: { paddingHorizontal: 16, paddingVertical: 14, gap: 12 },
+    rowColumnHeader: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+    rowIconBox: { width: 22, alignItems: 'center' },
+    rowLabel: { fontSize: 15, color: colors.text, flex: 1 },
+    rowRight: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+    rowValue: { fontSize: 14, color: colors.textSecondary },
+    rowValueOnly: { flex: 1, textAlign: 'right' },
+
+    segmented: {
+      flexDirection: 'row', backgroundColor: colors.borderLight,
+      borderRadius: 10, padding: 3, gap: 3,
+    },
+    segment: {
+      flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
+      gap: 6, paddingVertical: 9, borderRadius: 8,
+    },
+    segmentActive: { backgroundColor: colors.surface },
+    segmentText: { fontSize: 12, fontWeight: '600', color: colors.textSecondary },
+    segmentTextActive: { color: colors.primary },
+
+    dateSection: { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 16 },
+    label: { fontSize: 14, fontWeight: '600', color: colors.text, marginBottom: 8 },
     input: {
-      height: 52,
+      height: 50,
       borderWidth: 1.5,
       borderColor: colors.border,
       borderRadius: 12,
       paddingHorizontal: 16,
-      fontSize: 18,
+      fontSize: 17,
       color: colors.text,
-      backgroundColor: colors.surface,
+      backgroundColor: colors.background,
     },
     inputError: { borderColor: colors.danger },
     fieldError: { fontSize: 13, color: colors.danger, marginTop: 6 },
-    hint: { fontSize: 12, color: colors.textLight, marginTop: 6, marginBottom: 16 },
+    hint: { fontSize: 12, color: colors.textLight, marginTop: 6, marginBottom: 14 },
     saveBtn: {
       backgroundColor: colors.primary,
       borderRadius: 12,
@@ -394,21 +463,38 @@ function createStyles(colors: ThemeColors) {
     },
     saveBtnDisabled: { opacity: 0.6 },
     saveBtnText: { fontSize: 16, fontWeight: '700', color: colors.white },
-    emailText: { fontSize: 15, color: colors.text, marginBottom: 12 },
-    privacyLink: { paddingVertical: 4 },
-    privacyLinkText: { fontSize: 14, color: colors.primary, fontWeight: '600' },
+
     signOutBtn: {
-      marginHorizontal: 16,
-      marginTop: 24,
-      borderRadius: 12,
-      paddingVertical: 14,
-      alignItems: 'center',
-      borderWidth: 1.5,
-      borderColor: colors.danger,
-      minHeight: 50,
+      flexDirection: 'row',
       justifyContent: 'center',
+      alignItems: 'center',
+      gap: 8,
+      marginHorizontal: 16,
+      marginTop: 28,
+      borderRadius: 14,
+      paddingVertical: 14,
+      borderWidth: 1,
+      borderColor: colors.border,
+      backgroundColor: colors.surface,
+      minHeight: 50,
     },
-    signOutText: { fontSize: 16, fontWeight: '700', color: colors.danger },
+    signOutText: { fontSize: 15, fontWeight: '700', color: colors.danger },
     bottomPad: { height: 40 },
+
+    sheetBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)' },
+    sheet: {
+      position: 'absolute', left: 0, right: 0, bottom: 0,
+      backgroundColor: colors.surface,
+      borderTopLeftRadius: 20, borderTopRightRadius: 20,
+      paddingHorizontal: 16, paddingTop: 16, paddingBottom: 32,
+    },
+    sheetTitle: { fontSize: 13, fontWeight: '700', color: colors.textSecondary, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 },
+    sheetOption: {
+      flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
+      paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: colors.borderLight,
+    },
+    sheetOptionRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+    sheetOptionText: { fontSize: 16, color: colors.text },
+    sheetOptionSubText: { fontSize: 12, color: colors.textSecondary, marginTop: 2 },
   });
 }

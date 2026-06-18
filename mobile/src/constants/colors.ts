@@ -22,20 +22,21 @@ export interface ThemeColors {
   white: string;
 }
 
-// Pure grayscale — white, black, and grays only. No hue anywhere, including
-// in status colors. Danger/warning/success are differentiated purely by how
-// dark/light they are: danger is the strongest (most contrast against the
-// background, since that's what draws the eye first), success is the most
-// muted, warning sits between. Icon shape carries the rest of the meaning.
+// Neutral foundation (backgrounds/text/borders) stays grayscale — that part
+// works. But flattening primary/danger/warning/success to grayscale too read
+// as flat and hurt status legibility (an overdue vaccine should look urgent
+// at a glance). So: real, deliberate hues for the four semantic colors —
+// a warm rose as the single brand/action accent, and true red/amber/green
+// for status — while everything structural remains neutral.
 export const lightColors: ThemeColors = {
-  primary: '#262626',
-  primaryLight: '#F0F0F0',
-  success: '#737373',
-  successLight: '#F5F5F5',
-  warning: '#525252',
-  warningLight: '#EDEDED',
-  danger: '#171717',
-  dangerLight: '#E5E5E5',
+  primary: '#D94B6A',
+  primaryLight: '#FBEAEF',
+  success: '#1F8A57',
+  successLight: '#E6F3EC',
+  warning: '#C2750C',
+  warningLight: '#FBF0DF',
+  danger: '#C8372E',
+  dangerLight: '#FBEAE8',
 
   text: '#171717',
   textSecondary: '#525252',
@@ -52,14 +53,14 @@ export const lightColors: ThemeColors = {
 };
 
 export const darkColors: ThemeColors = {
-  primary: '#E5E5E5',
-  primaryLight: '#262626',
-  success: '#737373',
-  successLight: '#1F1F1F',
-  warning: '#A3A3A3',
-  warningLight: '#262626',
-  danger: '#F5F5F5',
-  dangerLight: '#2E2E2E',
+  primary: '#F1839A',
+  primaryLight: '#2E1C20',
+  success: '#4FBF87',
+  successLight: '#142A1F',
+  warning: '#E4A23D',
+  warningLight: '#2B2013',
+  danger: '#E8736A',
+  dangerLight: '#2E1B19',
 
   text: '#F5F5F5',
   textSecondary: '#A3A3A3',

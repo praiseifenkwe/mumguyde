@@ -29,12 +29,16 @@ export default function EmailScreen() {
 
     setLoading(true);
     try {
-      const { error: authError } = await supabase.auth.signInWithOtp({
-        email: trimmed,
-        options: { shouldCreateUser: true },
-      });
-
-      if (authError) throw authError;
+      // TEMPORARY TEST BYPASS — see TESTING_NOTES.md. Skips the real OTP
+      // email send (which was hitting Supabase's rate limit) when enabled.
+      const devLoginEnabled = process.env.EXPO_PUBLIC_DEV_LOGIN_ENABLED === 'true';
+      if (!devLoginEnabled) {
+        const { error: authError } = await supabase.auth.signInWithOtp({
+          email: trimmed,
+          options: { shouldCreateUser: true },
+        });
+        if (authError) throw authError;
+      }
 
       await storage.setPendingUserData({
         ...(await storage.getPendingUserData() ?? {}),
@@ -85,7 +89,7 @@ export default function EmailScreen() {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     container: { flex: 1, paddingHorizontal: 24, paddingTop: 48 },
-    emoji: { fontSize: 56, marginBottom: 16 },
+    emoji: { marginBottom: 16 },
     title: { fontSize: 26, fontWeight: '700', color: colors.text, marginBottom: 8 },
     subtitle: { fontSize: 15, color: colors.textSecondary, marginBottom: 40, lineHeight: 22 },
     button: { marginTop: 8 },

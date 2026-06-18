@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Modal, ScrollView, Alert } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
+import { SafeArea } from '../ui/SafeArea';
 import { useTheme } from '../../hooks/useTheme';
 import type { ThemeColors } from '../../hooks/useTheme';
 import { useDangerSigns } from '../../hooks/useDangerSigns';
@@ -49,11 +50,11 @@ export function DangerSignsBanner({
       </TouchableOpacity>
 
       <Modal visible={expanded} animationType="slide" presentationStyle="pageSheet">
-        <View style={styles.modal}>
+        <SafeArea edges={['top', 'bottom']} style={styles.modal}>
           <View style={styles.modalHeader}>
             <Text style={styles.modalTitle}>{t('dangerSigns.title')}</Text>
-            <TouchableOpacity onPress={() => setExpanded(false)} accessibilityRole="button" accessibilityLabel={t('common.close')}>
-              <Text style={styles.closeBtn}>{t('common.close')}</Text>
+            <TouchableOpacity onPress={() => setExpanded(false)} accessibilityRole="button" accessibilityLabel={t('common.close')} style={styles.closeBtn}>
+              <Ionicons name="close" size={20} color={colors.text} />
             </TouchableOpacity>
           </View>
 
@@ -90,7 +91,7 @@ export function DangerSignsBanner({
           >
             <Text style={styles.goHospitalText}><Ionicons name="medkit-outline" size={16} color={colors.white} /> {t('dangerSigns.goToHospital')}</Text>
           </TouchableOpacity>
-        </View>
+        </SafeArea>
       </Modal>
     </>
   );
@@ -110,7 +111,7 @@ function createStyles(colors: ThemeColors) {
       marginBottom: 8,
       minHeight: 44,
     },
-    bannerEmoji: { fontSize: 24, marginRight: 12 },
+    bannerEmoji: { marginRight: 12 },
     bannerText: { flex: 1 },
     bannerTitle: { fontSize: 15, fontWeight: '700', color: colors.danger },
     bannerSubtitle: { fontSize: 12, color: colors.textSecondary, marginTop: 2 },
@@ -125,7 +126,7 @@ function createStyles(colors: ThemeColors) {
       borderBottomColor: colors.border,
     },
     modalTitle: { fontSize: 20, fontWeight: '700', color: colors.text },
-    closeBtn: { fontSize: 16, color: colors.primary, fontWeight: '600' },
+    closeBtn: { padding: 4, minWidth: 36, minHeight: 36, alignItems: 'center', justifyContent: 'center' },
     urgentBanner: {
       backgroundColor: colors.danger,
       color: colors.white,
@@ -136,9 +137,9 @@ function createStyles(colors: ThemeColors) {
     },
     scrollView: { flex: 1, padding: 16 },
     section: { marginBottom: 24 },
-    sectionTitle: { fontSize: 16, fontWeight: '700', color: colors.text, marginBottom: 12, borderBottomWidth: 2, borderBottomColor: colors.primary, paddingBottom: 6 },
+    sectionTitle: { fontSize: 16, fontWeight: '700', color: colors.text, marginBottom: 12, borderBottomWidth: 2, borderBottomColor: colors.border, paddingBottom: 6 },
     signRow: { flexDirection: 'row', marginBottom: 12, gap: 10 },
-    signBullet: { fontSize: 16, marginTop: 2 },
+    signBullet: { marginTop: 2 },
     signContent: { flex: 1 },
     signText: { fontSize: 14, fontWeight: '600', color: colors.text, lineHeight: 20 },
     signAction: { fontSize: 12, color: colors.textSecondary, marginTop: 2, lineHeight: 18 },

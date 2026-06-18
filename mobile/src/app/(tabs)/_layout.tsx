@@ -4,6 +4,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { View, StyleSheet } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { ErrorBoundary } from '../../components/ui/ErrorBoundary';
+import { Sidebar } from '../../components/navigation/Sidebar';
 
 type IconFamily = 'ionicons' | 'material-community';
 
@@ -98,6 +99,7 @@ export default function TabLayout() {
         }}
       />
     </Tabs>
+    <Sidebar />
     </ErrorBoundary>
   );
 }

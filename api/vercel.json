@@ -9,7 +9,8 @@
     { "src": "/api/ask", "dest": "/api/src/ask.ts" },
     { "src": "/api/register-token", "dest": "/api/src/register-token.ts" },
     { "src": "/api/send-reminder", "dest": "/api/src/send-reminder.ts" },
-    { "src": "/api/delete-account", "dest": "/api/src/delete-account.ts" }
+    { "src": "/api/delete-account", "dest": "/api/src/delete-account.ts" },
+    { "src": "/api/dev-login", "dest": "/api/src/dev-login.ts" }
   ],
   "crons": [
     {

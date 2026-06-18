@@ -41,7 +41,7 @@ function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     container: { flex: 1, paddingHorizontal: 24, paddingTop: 24 },
     content: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-    emoji: { fontSize: 80, marginBottom: 24 },
+    emoji: { marginBottom: 24 },
     title: { fontSize: 28, fontWeight: '700', color: colors.text, textAlign: 'center', marginBottom: 12 },
     subtitle: { fontSize: 16, color: colors.textSecondary, textAlign: 'center', lineHeight: 24 },
     button: {},

@@ -7,6 +7,7 @@ import { SafeArea } from '../../components/ui/SafeArea';
 import { Card } from '../../components/ui/Card';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { DangerSignsBanner } from '../../components/home/DangerSignsBanner';
+import { MenuButton } from '../../components/navigation/MenuButton';
 import { useUser } from '../../hooks/useUser';
 import { usePregnancyWeek } from '../../hooks/usePregnancyWeek';
 import { useBabyAge, formatBabyAge } from '../../hooks/useBabyAge';
@@ -42,14 +43,26 @@ function PregnancyHome({ profile }: { profile: NonNullable<ReturnType<typeof use
     <SafeArea edges={['top']}>
       <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Text style={styles.greeting}>Hello Mama <Ionicons name="hand-left-outline" size={14} color={colors.textSecondary} /></Text>
-          <View style={styles.headerRight}>
-            <Text style={styles.weekBadge}>Week {week}</Text>
-            <TouchableOpacity onPress={() => router.push('/settings')} accessibilityRole="button" accessibilityLabel="Settings" style={styles.gearBtn}>
-              <Ionicons name="settings-outline" size={20} color={colors.text} />
+          <MenuButton />
+          <Text style={styles.greeting}>Hello Mama</Text>
+        </View>
+        {week === 0 ? (
+          <View style={styles.setupPrompt}>
+            <Ionicons name="calendar-outline" size={32} color={colors.primary} />
+            <Text style={styles.setupPromptTitle}>Add your due date</Text>
+            <Text style={styles.setupPromptBody}>
+              We need your estimated due date to show week-by-week guidance.
+            </Text>
+            <TouchableOpacity
+              style={styles.setupPromptBtn}
+              onPress={() => router.push('/settings')}
+              accessibilityRole="button"
+            >
+              <Text style={styles.setupPromptBtnText}>Go to Settings</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        ) : (
+        <>
         <Text style={styles.weekTitle}>{t('home.pregnancyMode.weekTitle', { week })}</Text>
 
         {loading ? (
@@ -82,6 +95,8 @@ function PregnancyHome({ profile }: { profile: NonNullable<ReturnType<typeof use
             <Text style={styles.cardSubText}>{nextContact.what_happens}</Text>
           </Card>
         )}
+        </>
+        )}
 
         <View style={styles.quickAccess}>
           <QuickAccessButton icon={{ family: 'ionicons', name: 'chatbubble-ellipses-outline' }} label={t('home.quickAccess.askQuestion')} onPress={() => router.push('/(tabs)/ask')} />
@@ -109,13 +124,8 @@ function VaccineHome({ profile }: { profile: NonNullable<ReturnType<typeof useUs
     <SafeArea edges={['top']}>
       <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Text style={styles.greeting}>Your Baby <MaterialCommunityIcons name="baby-face-outline" size={14} color={colors.textSecondary} /></Text>
-          <View style={styles.headerRight}>
-            <Text style={styles.weekBadge}>{formatBabyAge(babyAgeDays)}</Text>
-            <TouchableOpacity onPress={() => router.push('/settings')} accessibilityRole="button" accessibilityLabel="Settings" style={styles.gearBtn}>
-              <Ionicons name="settings-outline" size={20} color={colors.text} />
-            </TouchableOpacity>
-          </View>
+          <MenuButton />
+          <Text style={styles.greeting}>Your Baby</Text>
         </View>
         <Text style={styles.weekTitle}>{t('home.vaccineMode.babyAge', { age: formatBabyAge(babyAgeDays) })}</Text>
 
@@ -191,12 +201,18 @@ function QuickAccessButton({ icon, label, onPress }: { icon: IconSpec; label: st
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     scroll: { flex: 1, paddingTop: 8 },
-    header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 4 },
+    header: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingBottom: 4 },
     greeting: { fontSize: 15, color: colors.textSecondary },
-    headerRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    weekBadge: { backgroundColor: colors.primary, color: colors.white, paddingHorizontal: 12, paddingVertical: 4, borderRadius: 20, fontSize: 13, fontWeight: '700', overflow: 'hidden' },
-    gearBtn: { padding: 4, minWidth: 36, minHeight: 36, alignItems: 'center', justifyContent: 'center' },
     weekTitle: { fontSize: 22, fontWeight: '700', color: colors.text, paddingHorizontal: 16, marginBottom: 16 },
+    setupPrompt: {
+      marginHorizontal: 16, marginTop: 24, padding: 24, borderRadius: 16,
+      backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border,
+      alignItems: 'center', gap: 8,
+    },
+    setupPromptTitle: { fontSize: 17, fontWeight: '700', color: colors.text, marginTop: 4 },
+    setupPromptBody: { fontSize: 14, color: colors.textSecondary, textAlign: 'center', lineHeight: 20, marginBottom: 8 },
+    setupPromptBtn: { backgroundColor: colors.primary, borderRadius: 10, paddingHorizontal: 20, paddingVertical: 12 },
+    setupPromptBtnText: { color: colors.white, fontSize: 14, fontWeight: '700' },
     card: { marginHorizontal: 16, marginBottom: 12 },
     cardLabel: { fontSize: 12, fontWeight: '700', color: colors.textSecondary, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 },
     cardText: { fontSize: 15, color: colors.text, lineHeight: 22 },

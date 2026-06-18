@@ -5,6 +5,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeArea } from '../../components/ui/SafeArea';
+import { MenuButton } from '../../components/navigation/MenuButton';
 import { useTheme } from '../../hooks/useTheme';
 import type { ThemeColors } from '../../hooks/useTheme';
 import { useChatStore } from '../../store/chatStore';
@@ -57,7 +58,10 @@ export default function AskScreen() {
   return (
     <SafeArea edges={['top', 'bottom']}>
       <View style={styles.header}>
-        <Text style={styles.title}>{t('ask.title')}</Text>
+        <View style={styles.titleRow}>
+          <MenuButton />
+          <Text style={styles.title}>{t('ask.title')}</Text>
+        </View>
         <View style={styles.topicToggle}>
           {(['pregnancy', 'vaccine'] as const).map((tp) => (
             <TouchableOpacity
@@ -130,14 +134,15 @@ export default function AskScreen() {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    header: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 8 },
-    title: { fontSize: 22, fontWeight: '700', color: colors.text, marginBottom: 8 },
+    header: { paddingHorizontal: 12, paddingTop: 8, paddingBottom: 8 },
+    titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
+    title: { fontSize: 22, fontWeight: '700', color: colors.text },
     topicToggle: { flexDirection: 'row', backgroundColor: colors.borderLight, borderRadius: 10, padding: 3 },
     topicBtn: { flex: 1, paddingVertical: 8, borderRadius: 8, alignItems: 'center' },
     topicBtnActive: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
     topicText: { fontSize: 13, fontWeight: '600', color: colors.textSecondary },
     topicTextActive: { color: colors.primary },
-    disclaimer: { backgroundColor: '#EFF6FF', paddingHorizontal: 16, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: colors.border },
+    disclaimer: { backgroundColor: colors.borderLight, paddingHorizontal: 16, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: colors.border },
     disclaimerText: { fontSize: 11, color: colors.textSecondary, lineHeight: 16 },
     messageList: { padding: 16, gap: 8 },
     bubble: { maxWidth: '80%', borderRadius: 16, padding: 12 },

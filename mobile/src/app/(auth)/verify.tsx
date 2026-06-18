@@ -13,6 +13,10 @@ import { useUserStore } from '../../store/userStore';
 import { storage } from '../../services/storage';
 import type { UserProfile } from '../../types/app';
 
+const API_BASE = process.env.EXPO_PUBLIC_API_BASE_URL ?? 'http://localhost:3000';
+const DEV_LOGIN_ENABLED = process.env.EXPO_PUBLIC_DEV_LOGIN_ENABLED === 'true';
+const DEV_LOGIN_CODE = '000000';
+
 export default function VerifyScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -32,18 +36,40 @@ export default function VerifyScreen() {
 
     setLoading(true);
     try {
-      const { data, error: authError } = await supabase.auth.verifyOtp({
-        email: email!,
-        token: code,
-        type: 'email',
-      });
+      let userId: string;
 
-      if (authError) throw authError;
-      if (!data.user) throw new Error('Verification failed');
+      // TEMPORARY TEST BYPASS — see TESTING_NOTES.md. Lets "000000" through
+      // via a backend dev-login endpoint instead of a real Supabase OTP.
+      if (DEV_LOGIN_ENABLED && code === DEV_LOGIN_CODE) {
+        const response = await fetch(`${API_BASE}/api/dev-login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        if (!response.ok) throw new Error('Dev login failed');
+        const devData = await response.json();
+
+        const { error: setSessionError } = await supabase.auth.setSession({
+          access_token: devData.access_token,
+          refresh_token: devData.refresh_token,
+        });
+        if (setSessionError) throw setSessionError;
+        userId = devData.user_id;
+      } else {
+        const { data, error: authError } = await supabase.auth.verifyOtp({
+          email: email!,
+          token: code,
+          type: 'email',
+        });
+
+        if (authError) throw authError;
+        if (!data.user) throw new Error('Verification failed');
+        userId = data.user.id;
+      }
 
       const pendingData = await storage.getPendingUserData();
       const profileData: UserProfile = {
-        id: data.user.id,
+        id: userId,
         email: email!,
         language: pendingData?.language ?? 'en',
         status: (pendingData?.status as 'pregnant' | 'delivered') ?? 'pregnant',
@@ -122,7 +148,7 @@ export default function VerifyScreen() {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     container: { flex: 1, paddingHorizontal: 24, paddingTop: 48 },
-    emoji: { fontSize: 56, marginBottom: 16 },
+    emoji: { marginBottom: 16 },
     title: { fontSize: 26, fontWeight: '700', color: colors.text, marginBottom: 8 },
     subtitle: { fontSize: 15, color: colors.textSecondary, marginBottom: 40, lineHeight: 22 },
     button: { marginTop: 8 },

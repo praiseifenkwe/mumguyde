@@ -9,7 +9,11 @@ export function useWeeklyContent(week: number, language: Language) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!week) return;
+    if (!week) {
+      setContent(null);
+      setLoading(false);
+      return;
+    }
 
     const cacheKey = `pregnancy:${week}:${language}`;
 

@@ -62,7 +62,7 @@ export default function WelcomeScreen() {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    container: { backgroundColor: colors.primaryLight },
+    container: { backgroundColor: colors.background },
     content: { flex: 1, paddingHorizontal: 24, paddingTop: 40, alignItems: 'center' },
     logoContainer: { alignItems: 'center', marginBottom: 32 },
     appName: { fontSize: 32, fontWeight: '800', color: colors.primary, marginTop: 8 },

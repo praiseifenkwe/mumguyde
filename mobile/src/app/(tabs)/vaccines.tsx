@@ -3,6 +3,7 @@ import { View, Text, FlatList, StyleSheet, TouchableOpacity, Alert, Modal, Scrol
 import { useTranslation } from 'react-i18next';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { SafeArea } from '../../components/ui/SafeArea';
+import { MenuButton } from '../../components/navigation/MenuButton';
 import { useTheme } from '../../hooks/useTheme';
 import type { ThemeColors } from '../../hooks/useTheme';
 import { useUser } from '../../hooks/useUser';
@@ -34,7 +35,10 @@ export default function VaccinesScreen() {
     return (
       <SafeArea edges={['top']}>
         <View style={styles.headerContainer}>
-          <Text style={styles.title}>{t('vaccines.title')}</Text>
+          <View style={styles.titleRow}>
+            <MenuButton />
+            <Text style={styles.title}>{t('vaccines.title')}</Text>
+          </View>
           <Text style={styles.subtitle}>{t('vaccines.subtitle')}</Text>
         </View>
         <View style={styles.pregnantPlaceholder}>
@@ -87,7 +91,10 @@ export default function VaccinesScreen() {
   return (
     <SafeArea edges={['top']}>
       <View style={styles.headerContainer}>
-        <Text style={styles.title}>{t('vaccines.title')}</Text>
+        <View style={styles.titleRow}>
+          <MenuButton />
+          <Text style={styles.title}>{t('vaccines.title')}</Text>
+        </View>
         <Text style={styles.subtitle}>{t('vaccines.subtitle')}</Text>
         <View style={styles.freeBanner}>
           <Text style={styles.freeText}><Ionicons name="checkmark-circle" size={13} color={colors.success} /> {t('vaccines.allFree')}</Text>
@@ -103,7 +110,7 @@ export default function VaccinesScreen() {
           contentContainerStyle={styles.list}
           showsVerticalScrollIndicator={false}
           renderItem={({ item }) => (
-            <View style={[styles.vaccineCard, { borderLeftColor: statusColors[item.status] }]}>
+            <View style={styles.vaccineCard}>
               <View style={styles.cardHeader}>
                 <View style={styles.cardHeaderLeft}>
                   <Text style={styles.ageLabel}>{item.age_label}</Text>
@@ -143,8 +150,6 @@ export default function VaccinesScreen() {
                   Prevents: {item.diseases_prevented.join(', ')}
                 </Text>
               )}
-
-              {item.is_free && <Text style={styles.freeTag}><Ionicons name="checkmark-circle" size={11} color={colors.success} /> Free at government facilities</Text>}
 
               {/* Side Effects Button — always visible */}
               <TouchableOpacity
@@ -250,7 +255,8 @@ export default function VaccinesScreen() {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    headerContainer: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 12 },
+    headerContainer: { paddingHorizontal: 12, paddingTop: 8, paddingBottom: 12 },
+    titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     title: { fontSize: 22, fontWeight: '700', color: colors.text },
     subtitle: { fontSize: 13, color: colors.textSecondary, marginTop: 4 },
     freeBanner: { backgroundColor: colors.successLight, borderRadius: 8, padding: 10, marginTop: 10 },
@@ -262,7 +268,6 @@ function createStyles(colors: ThemeColors) {
       padding: 14,
       borderWidth: 1,
       borderColor: colors.border,
-      borderLeftWidth: 4,
     },
     cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 },
     cardHeaderLeft: { flex: 1 },
@@ -274,11 +279,10 @@ function createStyles(colors: ThemeColors) {
     vaccineList: { marginBottom: 6, gap: 2 },
     vaccineName: { fontSize: 14, color: colors.text, lineHeight: 20 },
     diseases: { fontSize: 12, color: colors.textSecondary, marginTop: 4, fontStyle: 'italic' },
-    freeTag: { fontSize: 11, color: colors.success, marginTop: 6, fontWeight: '500' },
     sideEffectsBtn: { marginTop: 10, borderTopWidth: 1, borderTopColor: colors.borderLight, paddingTop: 10 },
     sideEffectsBtnText: { fontSize: 13, color: colors.primary, fontWeight: '600' },
     pregnantPlaceholder: { flex: 1, paddingHorizontal: 24, paddingTop: 40, alignItems: 'center' },
-    pregnantEmoji: { fontSize: 64, marginBottom: 16 },
+    pregnantEmoji: { marginBottom: 16 },
     pregnantTitle: { fontSize: 20, fontWeight: '700', color: colors.text, textAlign: 'center', marginBottom: 12 },
     pregnantBody: { fontSize: 15, color: colors.textSecondary, textAlign: 'center', lineHeight: 24, marginBottom: 20 },
     catchUp: { backgroundColor: colors.borderLight, borderRadius: 12, padding: 16, marginTop: 8 },
@@ -299,8 +303,8 @@ function createStyles(colors: ThemeColors) {
     reassurance: { fontSize: 12, color: colors.textSecondary, lineHeight: 18, fontStyle: 'italic' },
     seekCareHeader: { flexDirection: 'row', alignItems: 'center' },
     seekCareTitle: { fontSize: 14, fontWeight: '700', color: colors.danger },
-    seekCareBox: { backgroundColor: '#FEE2E2', borderRadius: 10, padding: 14, borderLeftWidth: 3, borderLeftColor: colors.danger },
-    seekCareText: { fontSize: 13, color: '#991B1B', lineHeight: 20 },
+    seekCareBox: { backgroundColor: colors.dangerLight, borderRadius: 10, padding: 14, borderLeftWidth: 3, borderLeftColor: colors.danger },
+    seekCareText: { fontSize: 13, color: colors.text, lineHeight: 20 },
     doneBtn: { backgroundColor: colors.primary, borderRadius: 12, padding: 16, alignItems: 'center', marginTop: 4 },
     doneBtnText: { color: colors.white, fontSize: 16, fontWeight: '700' },
   });

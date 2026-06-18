@@ -13,15 +13,15 @@ export function Card({ children, style, variant = 'default' }: CardProps) {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
 
-  const borderColors = {
-    default: colors.border,
-    success: colors.success,
-    warning: colors.warning,
-    danger: colors.danger,
+  const backgroundColors = {
+    default: colors.surface,
+    success: colors.successLight,
+    warning: colors.warningLight,
+    danger: colors.dangerLight,
   };
 
   return (
-    <View style={[styles.card, { borderLeftColor: borderColors[variant] }, style]}>
+    <View style={[styles.card, { backgroundColor: backgroundColors[variant] }, style]}>
       {children}
     </View>
   );
@@ -30,12 +30,10 @@ export function Card({ children, style, variant = 'default' }: CardProps) {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     card: {
-      backgroundColor: colors.surface,
       borderRadius: 16,
       padding: 16,
       borderWidth: 1,
       borderColor: colors.border,
-      borderLeftWidth: 4,
     },
   });
 }

@@ -8,6 +8,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { SafeArea } from '../../components/ui/SafeArea';
+import { MenuButton } from '../../components/navigation/MenuButton';
 import { useTheme } from '../../hooks/useTheme';
 import type { ThemeColors } from '../../hooks/useTheme';
 import { useUser } from '../../hooks/useUser';
@@ -146,6 +147,7 @@ export default function JourneyScreen() {
     <SafeArea edges={['top']}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
+          <MenuButton />
           <Text style={styles.title}>{t('journey.title')}</Text>
         </View>
 
@@ -218,7 +220,7 @@ export default function JourneyScreen() {
                     {!attended && (
                       <View style={styles.missedWarning}>
                         <Text style={styles.missedWarningText}>
-                          <Ionicons name="warning" size={12} color="#92400E" /> Do not miss this visit — it is critical for you and your baby.
+                          <Ionicons name="warning" size={12} color={colors.warning} /> Do not miss this visit — it is critical for you and your baby.
                         </Text>
                       </View>
                     )}
@@ -287,7 +289,7 @@ export default function JourneyScreen() {
 
         {/* ─── PREGNANT: Malaria Prevention ─────────────────────────────────── */}
         {!isDelivered && (
-          <HealthSection category="malaria_prevention" language={lang} title="Malaria Prevention in Pregnancy" icon={{ family: 'material-community', name: 'mosquito' }} />
+          <HealthSection category="malaria_prevention" language={lang} title="Malaria Prevention in Pregnancy" icon={{ family: 'ionicons', name: 'shield-outline' }} />
         )}
 
         {/* ─── PREGNANT: Nutrition Guide ─────────────────────────────────────── */}
@@ -581,7 +583,7 @@ function createSectionStyles(colors: ThemeColors) {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    header: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 16 },
+    header: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingTop: 8, paddingBottom: 16 },
     title: { fontSize: 22, fontWeight: '700', color: colors.text },
 
     timelineItem: { flexDirection: 'row', gap: 12, marginBottom: 16 },
@@ -614,8 +616,8 @@ function createStyles(colors: ThemeColors) {
     markBtnText: { color: colors.white, fontSize: 12, fontWeight: '700' },
     visitText: { fontSize: 13, color: colors.textSecondary, lineHeight: 19 },
     visitChecks: { fontSize: 12, color: colors.textLight, marginTop: 6, fontStyle: 'italic', lineHeight: 17 },
-    missedWarning: { backgroundColor: '#FEF3C7', borderRadius: 6, padding: 8, marginTop: 8 },
-    missedWarningText: { fontSize: 12, color: '#92400E', lineHeight: 17 },
+    missedWarning: { backgroundColor: colors.warningLight, borderRadius: 6, padding: 8, marginTop: 8 },
+    missedWarningText: { fontSize: 12, color: colors.text, lineHeight: 17 },
 
     milestoneAgeTag: { backgroundColor: colors.primary, borderRadius: 20, alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 4, marginBottom: 12 },
     milestoneAgeText: { fontSize: 13, color: colors.white, fontWeight: '700' },
@@ -624,9 +626,9 @@ function createStyles(colors: ThemeColors) {
     milestoneRowContent: { flex: 1 },
     milestoneRowLabel: { fontSize: 11, fontWeight: '700', color: colors.textSecondary, textTransform: 'uppercase', letterSpacing: 0.5 },
     milestoneRowText: { fontSize: 13, color: colors.text, lineHeight: 18, marginTop: 2 },
-    redFlagBox: { backgroundColor: '#FEE2E2', borderRadius: 8, padding: 12, borderLeftWidth: 3, borderLeftColor: colors.danger },
+    redFlagBox: { backgroundColor: colors.dangerLight, borderRadius: 8, padding: 12, borderLeftWidth: 3, borderLeftColor: colors.danger },
     redFlagTitle: { fontSize: 13, fontWeight: '700', color: colors.danger, marginBottom: 4 },
-    redFlagText: { fontSize: 12, color: '#991B1B', lineHeight: 18 },
+    redFlagText: { fontSize: 12, color: colors.text, lineHeight: 18 },
     allMilestonesBtn: { backgroundColor: colors.borderLight, borderRadius: 10, padding: 12, alignItems: 'center', marginTop: 8 },
     allMilestonesBtnText: { fontSize: 13, color: colors.primary, fontWeight: '600' },
     emptyText: { fontSize: 13, color: colors.textLight, fontStyle: 'italic' },
@@ -641,7 +643,6 @@ function createStyles(colors: ThemeColors) {
     checklistItemDone: { opacity: 0.65 },
     checkbox: { width: 24, height: 24, borderRadius: 4, borderWidth: 2, borderColor: colors.border, alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 1 },
     checkboxDone: { backgroundColor: colors.success, borderColor: colors.success },
-    checkboxTick: { color: colors.white, fontSize: 13, fontWeight: '800' },
     checklistContent: { flex: 1 },
     checklistTitle: { fontSize: 14, fontWeight: '600', color: colors.text, marginBottom: 3 },
     checklistTitleDone: { textDecorationLine: 'line-through', color: colors.textSecondary },
